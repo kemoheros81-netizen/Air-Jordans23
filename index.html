@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="السيرة الذاتية الكاملة لأسطورة كرة السلة مايكل جوردان — 50 محطة من بروكلين إلى عرش السلة، إحصائيات، ألقاب، وصور تاريخية.">
+<meta property="og:title" content="Michael Jordan | السيرة الذاتية للأسطورة">
+<meta property="og:description" content="استكشف 50 محطة في رحلة مايكل جوردان من نورث كارولاينا إلى 6 بطولات NBA.">
+<meta property="og:image" content="jordan-crown.jpg">
+<meta property="og:type" content="website">
+<title>Michael Jordan | السيرة الذاتية للأسطورة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --red: #e01e26;
+  --orange: #f26522;
+  --gold: #e8c36a;
+  --black: #070707;
+  --card: #141414;
+  --white: #f7f7f7;
+  --muted: #9e9e9e;
+  --border: rgba(255,255,255,0.11);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* خلفية كرات السلة المتحركة */
+#ballCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* شريط التنقل العلوي الثابت (Sticky Header) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: rgba(7,7,7,0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 900;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.brand-mini .num-23 {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.era-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.era-nav::-webkit-scrollbar { display: none; }
+
+.era-link {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cfcfcf;
+  font: 700 0.8rem 'Cairo', sans-serif;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+.era-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+  border-color: var(--border);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.counter-pill {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--gold);
+  background: rgba(232,195,106,0.1);
+  border: 1px solid rgba(232,195,106,0.3);
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.counter-pill:hover {
+  background: rgba(232,195,106,0.2);
+}
+
+/* صفحة البداية الجديدة - Split Editorial Hero */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100svh - 60px);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+  padding: 50px clamp(24px, 6vw, 90px);
+  background: radial-gradient(circle at 80% 30%, rgba(224,30,38,0.18), transparent 45%),
+              linear-gradient(135deg, rgba(7,7,7,0.96), rgba(15,15,15,0.88));
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "23";
+  position: absolute;
+  left: -3%;
+  bottom: -12%;
+  font-size: clamp(18rem, 32vw, 34rem);
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255,255,255,0.025);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 0.9s ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(232,195,106,0.35);
+  background: rgba(232,195,106,0.08);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.hero h1 .sub {
+  display: block;
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+  color: var(--red);
+  margin-top: 12px;
+  letter-spacing: 0;
+}
+
+.hero-desc {
+  margin: 22px 0 30px;
+  max-width: 560px;
+  color: #cfcfcf;
+  font-size: 1.05rem;
+  line-height: 1.95;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 12px 20px;
+  min-width: 110px;
+}
+
+.stat b {
+  display: block;
+  font-size: 1.45rem;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.stat span {
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  padding: 15px 32px;
+  border-radius: 14px;
+  font: 800 1rem 'Cairo', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red), #a80d14);
+  box-shadow: 0 12px 32px rgba(224,30,38,0.35);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(224,30,38,0.5);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: var(--white);
+  font: 700 0.95rem 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: var(--gold);
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  animation: fadeUp 1.1s ease 0.15s both;
+}
+
+.hero-frame {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 4 / 5;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 60px rgba(224,30,38,0.2);
+  background: #111;
+  cursor: zoom-in;
+}
+
+.hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7,7,7,0.85) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 20px;
+  right: 22px;
+  left: 22px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-caption strong { font-size: 1rem; color: #fff; }
+.hero-caption span {
+  font-size: 0.78rem;
+  color: var(--gold);
+  direction: ltr;
+  font-weight: 800;
+}
+
+/* قسم الإحصائيات التفاعلي */
+.career-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 55px clamp(20px, 5vw, 60px) 10px;
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.career-card {
+  background: linear-gradient(145deg, rgba(22,22,22,0.92), rgba(12,12,12,0.95));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-card .c-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.career-card .c-label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+.career-card .c-val { font-size: 1.55rem; font-weight: 900; color: var(--gold); direction: ltr; }
+.career-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.career-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--orange), var(--red));
+}
+.career-note { font-size: 0.76rem; color: #888; }
+
+/* قسم السيرة الذاتية العريضة */
+main {
+  position: relative;
+  z-index: 2;
+  padding: 55px 0 90px;
+}
+
+.section-top {
+  max-width: 1380px;
+  margin: 0 auto 22px;
+  padding: 0 clamp(20px, 5vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.section-title .kicker {
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.section-title h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  margin-top: 6px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(20,20,20,0.9);
+  color: #fff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: 0.25s;
+}
+
+.nav-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: scale(1.06);
+}
+
+/* شريط البحث والفلترة */
+.tools-bar {
+  max-width: 1380px;
+  margin: 0 auto 20px;
+  padding: 0 clamp(20px, 5vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(20,20,20,0.9);
+  color: #fff;
+  font: 600 0.9rem 'Cairo', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box input:focus { border-color: var(--red); }
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: rgba(20,20,20,0.85);
+  color: #ccc;
+  font: 700 0.8rem 'Cairo', sans-serif;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.progress-wrap {
+  max-width: 1380px;
+  margin: 0 auto 24px;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 2%;
+  background: linear-gradient(90deg, var(--orange), var(--red), var(--gold));
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+/* السيرة الذاتية العريضة */
+.h-timeline {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 12px clamp(20px, 5vw, 60px) 38px;
+}
+
+.h-card {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(26,26,26,0.95), rgba(13,13,13,0.97));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  align-items: center;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  position: relative;
+}
+
+.h-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(224,30,38,0.6);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+}
+
+.h-card.has-photo {
+  grid-template-columns: 120px 1.2fr 0.85fr;
+  gap: 26px;
+}
+
+.h-card.hidden { display: none; }
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding-left: 18px;
+}
+
+.card-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: rgba(232,195,106,0.1);
+  border: 1px solid rgba(232,195,106,0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card-year {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #fff;
+  direction: ltr;
+}
+
+.card-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--red);
+  background: rgba(224,30,38,0.12);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-text {
+  font-size: 1.06rem;
+  line-height: 2.05;
+  color: #ececec;
+}
+
+.card-footer {
+  font-size: 0.75rem;
+  color: #777;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 10px;
+}
+
+.share-btn {
+  border: 1px solid rgba(255,255,255,0.16);
+  background: transparent;
+  color: #cfcfcf;
+  font: 700 0.74rem 'Cairo', sans-serif;
+  padding: 4px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.share-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.card-media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0d0d;
+  border: 1px solid rgba(255,255,255,0.15);
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.h-card.has-photo:hover .card-media img {
+  transform: scale(1.04);
+}
+
+.media-caption {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 12px 14px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.88), transparent);
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  display: none;
+}
+
+/* الاقتباس والفوتر */
+.quote {
+  max-width: 1000px;
+  margin: 50px auto 0;
+  padding: 48px 24px;
+  text-align: center;
+  border-block: 1px solid rgba(255,255,255,0.14);
+}
+
+.quote strong {
+  display: block;
+  font-size: clamp(1.3rem, 3.4vw, 2.4rem);
+  line-height: 1.7;
+}
+
+.quote span {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--red);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px 100px;
+  background: rgba(5,5,5,0.92);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #888;
+  font-size: 0.82rem;
+}
+
+footer b { color: var(--red); }
+
+/* مشغل الموسيقى */
+.music {
+  position: fixed;
+  z-index: 35;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20,20,20,0.94);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  padding: 8px 14px;
+  backdrop-filter: blur(12px);
+}
+
+.music button {
+  background: var(--red);
+  border: 0;
+  color: #fff;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+}
+
+.music-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.music span { font-size: 0.72rem; color: #ddd; }
+.music small { font-size: 0.66rem; color: var(--gold); direction: ltr; }
+.music input { width: 62px; accent-color: var(--red); }
+
+/* نافذة تكبير الصور (Lightbox) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: min(92vw, 1080px);
+  max-height: 80vh;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 24px 80px #000;
+}
+.lightbox p { color: var(--gold); font-size: 0.95rem; font-weight: 700; text-align: center; }
+
+/* إشعار نسخ الرابط (Toast) */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  background: var(--gold);
+  color: #111;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 10px 18px;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: 0.25s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* قائمة الانتقال السريع */
+.jump-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.jump-modal.open { display: flex; }
+.jump-box {
+  background: #141414;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.jump-box h3 { margin-bottom: 14px; font-size: 1.1rem; color: var(--gold); }
+.jump-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+}
+.jump-num {
+  padding: 8px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #1e1e1e;
+  color: #fff;
+  font: 800 0.85rem 'Cairo', sans-serif;
+  cursor: pointer;
+}
+.jump-num:hover { background: var(--red); border-color: var(--red); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 36px;
+  }
+  .hero-desc { margin-inline: auto; }
+  .stats-row, .cta-group { justify-content: center; }
+  .hero-frame { width: min(100%, 340px); }
+  .h-card, .h-card.has-photo {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+  .card-meta {
+    flex-direction: row;
+    align-items: center;
+    border-left: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-left: 0;
+    padding-bottom: 12px;
+  }
+  .card-media { order: -1; }
+  .era-nav { display: none; }
+}
+
+/* مشغل الموسيقى */
+.music {
+  position: fixed;
+  z-index: 35;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20,20,20,0.94);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  padding: 8px 14px;
+  backdrop-filter: blur(12px);
+}
+.music button {
+  background: var(--red);
+  border: 0;
+  color: #fff;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+}
+.music-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.music span { font-size: 0.74rem; color: #ddd; font-weight: 700; }
+.music small { font-size: 0.66rem; color: var(--gold); direction: ltr; }
+.music input { width: 62px; accent-color: var(--red); }
+
+</style>
+</head>
+<body>
+
+<canvas id="ballCanvas"></canvas>
+
+<nav class="topbar">
+  <a href="#top" class="brand-mini">
+    <span class="num-23">23</span>
+    <span>MICHAEL JORDAN</span>
+  </a>
+  <div class="era-nav">
+    <button class="era-link" onclick="jumpToStation(1)">البداية</button>
+    <button class="era-link" onclick="jumpToStation(6)">الجامعة</button>
+    <button class="era-link" onclick="jumpToStation(9)">شيكاغو بولز</button>
+    <button class="era-link" onclick="jumpToStation(25)">الاعتزال والعودة</button>
+    <button class="era-link" onclick="jumpToStation(37)">الأرقام</button>
+    <button class="era-link" onclick="jumpToStation(41)">ما بعد الاعتزال</button>
+  </div>
+  <div class="topbar-actions">
+    <button class="counter-pill" id="liveCounter" title="اضغط للانتقال السريع">01 / 50</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <div class="badge">THE GOAT • 1963 — FOREVER</div>
+    <h1>MICHAEL JORDAN<span class="sub">السيرة الذاتية للأسطورة</span></h1>
+    <p class="hero-desc">رحلة من حوش نورث كارولاينا لقمة المجد العالمي… استكشف 50 محطة غيرت تاريخ كرة السلة للأبد مع إحصائيات وبحث سريع وانتقال مباشر بين الحقب.</p>
+    <div class="stats-row">
+      <div class="stat"><b>6</b><span>بطولات NBA</span></div>
+      <div class="stat"><b>6</b><span>MVP النهائي</span></div>
+      <div class="stat"><b>5</b><span>MVP الدوري</span></div>
+      <div class="stat"><b>30.1</b><span>معدل النقاط</span></div>
+    </div>
+    <div class="cta-group">
+      <button class="btn-primary" onclick="document.getElementById('biography').scrollIntoView({behavior:'smooth'})">ابدأ الرحلة ←</button>
+      <button class="btn-ghost" onclick="document.getElementById('play').click()">▶ شغّل الموسيقى</button>
+      
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-frame" onclick="openLightbox('jordan-crown.jpg','Michael Jordan — AIR JORDAN #23')">
+      <img src="jordan-crown.jpg" alt="Michael Jordan" onerror="this.style.opacity='0.2'">
+      <div class="hero-caption">
+        <strong>AIR JORDAN</strong>
+        <span>#23 • CHICAGO BULLS</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="career-section" aria-label="ملخص الأرقام والإنجازات">
+  <div class="career-grid">
+    <div class="career-card">
+      <div class="c-head"><span class="c-label">النهائيات التي فاز بها</span><span class="c-val">6 / 6</span></div>
+      <div class="career-bar"><span style="width:100%"></span></div>
+      <div class="career-note">لم يخسر أي نهائي طوال مسيرته</div>
+    </div>
+    <div class="career-card">
+      <div class="c-head"><span class="c-label">هداف الدوري</span><span class="c-val">10x</span></div>
+      <div class="career-bar"><span style="width:92%"></span></div>
+      <div class="career-note">رقم قياسي في تاريخ الـ NBA</div>
+    </div>
+    <div class="career-card">
+      <div class="c-head"><span class="c-label">أفضل موسم شيكاغو</span><span class="c-val">72 - 10</span></div>
+      <div class="career-bar"><span style="width:88%"></span></div>
+      <div class="career-note">موسم 1995-1996 التاريخي</div>
+    </div>
+    <div class="career-card">
+      <div class="c-head"><span class="c-label">الثروة المقدّرة 2026</span><span class="c-val">$4.5B</span></div>
+      <div class="career-bar"><span style="width:95%"></span></div>
+      <div class="career-note">إمبراطورية نايكي والأعمال</div>
+    </div>
+  </div>
+</section>
+
+<main id="biography">
+  <div class="section-top">
+    <div class="section-title">
+      <div class="kicker">WIDE TIMELINE</div>
+      <h2>من بروكلين إلى عرش السلة</h2>
+      <p>عرض عريض يملأ الصفحة — ابحث أو فلتر المحطات أو اضغط على العداد فوق للانتقال السريع</p>
+    </div>
+    <div class="slider-controls">
+      <button class="nav-btn" id="prevBtn" aria-label="السابق">→</button>
+      <button class="nav-btn" id="nextBtn" aria-label="التالي">←</button>
+    </div>
+  </div>
+
+  <div class="tools-bar">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="ابحث في المحطات (مثال: نايكي، يوتا، 1996)...">
+    </div>
+    <div class="filter-pills">
+      <button class="filter-btn active" data-filter="all">الكل (50)</button>
+      <button class="filter-btn" data-filter="بداية">البداية والجامعة</button>
+      <button class="filter-btn" data-filter="بطولات">بطولات وأمجاد</button>
+      <button class="filter-btn" data-filter="حياة">حياة شخصية</button>
+      <button class="filter-btn" data-filter="أعمال">أعمال وما بعد الاعتزال</button>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <section class="h-timeline" id="timeline"></section>
+  <div class="empty-state" id="emptyState">مفيش محطات مطابقة للبحث ده… جرّب كلمة تانية.</div>
+
+  <div class="quote">
+    <strong>«الموهبة تكسب مباريات، لكن العمل الجماعي والذكاء يكسبان البطولات»</strong>
+    <span>MICHAEL JORDAN</span>
+  </div>
+</main>
+
+<footer>
+  <b>JORDAN</b> — THE LEGEND LIVES ON<br><br>
+  تصميم تكريمي غير رسمي • جميع العلامات التجارية لأصحابها
+</footer>
+
+<div class="music">
+  <button id="play" aria-label="تشغيل الموسيقى">▶</button>
+  <div class="music-info">
+    <span id="musicLabel">الموسيقى</span>
+    <small id="musicTime">00:00 / 00:00</small>
+  </div>
+  <input id="volume" aria-label="مستوى الصوت" type="range" min="0" max="1" step=".01" value=".55">
+  <audio id="audio" loop preload="metadata" src="track.mp3"></audio>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+  <p id="lightboxCap"></p>
+</div>
+
+<div class="jump-modal" id="jumpModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="jump-box">
+    <h3>انتقال سريع للمحطة</h3>
+    <div class="jump-grid" id="jumpGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">تم نسخ رابط المحطة</div>
+
+<script>
+const chapters = [
+"مايكل جيفري جوردن اتولد يوم 17 فبراير 1963 في حي بروكلين في نيويورك، وكان رابع عيل من خمسة لأبوه جيمس جوردن وأمه ديلوريس، ومكنش حد متخيل وقتها إن العيل ده هيبقى أعظم لاعب سلة في التاريخ.",
+"وهو عنده حوالي خمس سنين أهله سابوا نيويورك وراحوا عاشوا في مدينة ويلمنجتون في ولاية نورث كارولاينا، وهناك اتربى وكبر ولعب في الحوش اللي ورا بيتهم مع إخواته الكبار.",
+"أخوه الكبير لاري كان بيكسبه على طول وهم صغيرين عشان كان أطول منه، وده خلّى مايكل يبقى عنده هوس إنه ميخسرش من أي حد في أي حاجة، ودي بقت أهم صفة فيه طول عمره.",
+"وهو في المدرسة الثانوية في ليني، حصلت له الصدمة اللي بيحكيها لحد النهاردة، المدرب شاله من فريق المدرسة الأساسي عشان كان قصير، طوله وقتها حوالي 178 سم بس، فعيط وراح البيت مقهور.",
+"أمه قالت له متزعلش واشتغل على نفسك، ففضل يتدرب كل يوم قبل المدرسة وبعدها، وفي السنة اللي بعدها طوله زاد فجأة وبقى نجم الفريق وبيجيب أكتر من 25 نقطة في الماتش.",
+"الجامعات الكبيرة بدأت تجري وراه، وفي الآخر اختار جامعة نورث كارولاينا سنة 1981 عشان يلعب تحت المدرب الأسطوري دين سميث، اللي علمه إن الفريق أهم من النجم.",
+"سنة 1982 وهو لسه طالب في أول سنة، جاب السلة اللي كسبت جامعته بطولة الجامعات الأمريكية ضد جورجتاون في آخر ثواني، ومن اليوم ده اسمه بدأ يتعرف في أمريكا كلها.",
+"قعد في الجامعة 3 سنين بس وسابها قبل ما يتخرج عشان يدخل الـNBA، ورجع بعد سنين كمل شهادته في الجغرافيا، ودي حاجة كان وعد بيها أمه.",
+"سنة 1984 شيكاغو بولز اختاروه رقم 3 في الدرافت، بعد حكيم أولاجوان وسام بوي، ولحد النهاردة الناس بتتريق على بورتلاند إنهم سابوا جوردن واختاروا بوي اللي اتصاب واختفى.",
+"في أول موسم له جاب متوسط 28.2 نقطة في الماتش وخد جايزة أحسن لاعب صاعد، والجمهور كان بيروح الاستاد مخصوص عشان يتفرج على قفزاته، ومن هنا طلع عليه لقب «إير جوردن».",
+"في نفس السنة 1984 مضى عقد مع نايكي، وكانت شركة صغيرة وقتها وهو كان عايز أديداس أصلًا، بس أمه أقنعته يسمع عرض نايكي، فعملوا له جزمة «إير جوردن» وبقت إمبراطورية لوحدها.",
+"الجزمة الأولى كانت حمرا وسودا والـNBA منعها عشان مخالفة للزي، فكان بيدفع غرامة 5000 دولار كل ماتش ونايكي بتدفعها عنه، والمنع ده خلّى الجزمة تتباع أكتر بكتير.",
+"سنة 1985 اتصاب في رجله وكسرها وقعد بره الملعب فترة طويلة، والإدارة كانت عايزاه يريح، بس هو رجع ولعب وهو لسه تعبان عشان كان بيكره يقعد يتفرج.",
+"سنة 1986 في البلاي أوف ضد بوسطن سيلتكس جاب 63 نقطة في ماتش واحد، وده رقم قياسي لسه محدش كسره، ولاري بيرد قال بعد الماتش ده إن اللي لعب ضدهم ده ربنا متنكر في صورة جوردن.",
+"سنة 1987 و1988 كسب مسابقة الدانك سنتين ورا بعض، والدانك الشهيرة بتاعته من خط الفاول وهو طاير في الهوا بقت الصورة اللي اتعمل منها لوجو «جامب مان» المشهور.",
+"سنة 1988 خد جايزة أحسن لاعب في الدوري وأحسن مدافع في نفس السنة، ودي حاجة محصلتش قبله، يعني كان بيهاجم ويدافع بنفس القوة ومبيسيبش حاجة.",
+"رغم كل ده شيكاغو كانت بتخسر كل سنة في البلاي أوف من ديترويت بيستونز، اللي كانوا بيضربوه ضرب مقصود عشان يوقفوه، وعملوا خطة اسمها «قواعد جوردن».",
+"هو رد عليهم بإنه راح الجيم وبنى عضلاته عشان يستحمل الضرب، وجاب معاه سكوتي بيبن والمدرب فيل جاكسون، وبدأت الفرقة تتبني حواليه بجد.",
+"سنة 1989 اتجوز خوانيتا فانوي، وخلف منها تلاتة: جيفري وماركوس وجاسمين، وكانت هي اللي ماسكة حياته بره الملعب وبعيدة عن الإعلام.",
+"سنة 1991 أخيرًا كسب أول بطولة NBA بعد ما غلب ماجيك جونسون وليكرز، وعيط وهو حاضن الكاس عشان كان مستني اللحظة دي 7 سنين.",
+"سنة 1992 كسب البطولة التانية ضد بورتلاند، وفي نفس السنة راح أولمبياد برشلونة مع «الدريم تيم» أعظم فريق سلة اتجمع في التاريخ، وخد الدهب وكسبوا كل الماتشات بفرق كبير.",
+"هو كان خد دهب أولمبي قبل كده سنة 1984 وهو لسه طالب، فبقى معاه دهبتين أولمبياد.",
+"سنة 1993 كسب البطولة التالتة على التوالي ضد فينيكس، وبقى أول فريق يعملها من أيام بوسطن، وكان في قمة مجده وهو عنده 30 سنة بس.",
+"في صيف 1993 أبوه جيمس اتقتل وهو نايم في عربيته على الطريق، اتنين سرقوه وضربوه بالنار، ودي كانت أكبر صدمة في حياة مايكل وغيرته خالص.",
+"بعدها بشهرين، في أكتوبر 1993، صدم العالم واعتزل السلة وهو في عزه، وقال إنه تعب ومبقاش عنده حاجة يثبتها، وناس كتير مصدقتش وقالت في سبب تاني.",
+"راح يلعب بيسبول احترافي عشان دي كانت أمنية أبوه، ولعب مع فريق صغير اسمه برمنجهام بارونز، وكان مستواه ضعيف والناس بتتريق عليه، بس هو كمل الموسم كله.",
+"في مارس 1995 بعت فاكس من كلمتين بس: «أنا راجع»، ورجع شيكاغو برقم 45 عشان رقم 23 كان اترفع واتعتزل تكريمًا له.",
+"رجع ولعب بلاي أوف وخسر من أورلاندو، فالناس قالت جوردن خلص، فرجع في الصيف يتدرب زي المجنون ولبس 23 تاني.",
+"موسم 1995-1996 عمل أعظم موسم في تاريخ السلة، شيكاغو كسبت 72 ماتش وخسرت 10 بس، وكسب البطولة الرابعة ضد سياتل يوم عيد الأب، فعيط في أوضة اللبس وهو فاكر أبوه.",
+"في نفس السنة 1996 عمل فيلم «سبيس جام» مع باجز باني، والفيلم نجح نجاح خرافي وعرّف جيل كامل من العيال اللي مشافوهوش بيلعب على جوردن.",
+"سنة 1997 كسب البطولة الخامسة ضد يوتا جاز، وفي ماتش منهم كان عنده تسمم غذائي وسخونية عالية ولعب وهو بيقع، وجاب 38 نقطة، والماتش ده اتسمى «ماتش الفلو».",
+"سنة 1998 كسب البطولة السادسة والأخيرة ضد يوتا برضه، بالسلة الشهيرة في آخر ثواني اللي زق فيها المدافع وشاط، ودي تعتبر أشهر لقطة في تاريخ الـNBA.",
+"بعد البطولة دي الفرقة اتفككت، فيل جاكسون مشي وسكوتي بيبن مشي، فجوردن اعتزل للمرة التانية في يناير 1999 وقال إنه مش هيلعب لمدرب غير جاكسون.",
+"قعد سنتين بره وبقى مدير في فريق واشنطن ويزاردز، وبعدين قرر يرجع يلعب وهو عنده 38 سنة عشان يوري اللعيبة الصغيرة الشغل بيبقى إزاي.",
+"لعب موسمين مع واشنطن من 2001 لحد 2003، وكان لسه بيجيب أكتر من 20 نقطة في الماتش وهو عنده 40 سنة، بس ركبه تعبته والفريق كان ضعيف.",
+"آخر ماتش له كان 16 أبريل 2003 ضد فيلادلفيا، والجمهور وقف يصقف له دقايق طويلة، واعتزل للمرة التالتة والأخيرة بجد المرة دي.",
+"أرقامه النهائية: 6 بطولات، و6 مرات أحسن لاعب في النهائي، و5 مرات أحسن لاعب في الدوري، و10 مرات هداف الدوري، ومتوسطه 30.1 نقطة وهو الأعلى في التاريخ.",
+"عمره ما خسر نهائي، لعب 6 نهائيات وكسب الستة، وعمره ما لعب ماتش سابع في النهائي أصلًا، ودي الحجة اللي جماهيره بيستخدموها في خناقة مين الأعظم هو ولا ليبرون.",
+"بره الملعب كان عنده مشكلة مقامرة معروفة، كان بيراهن على الجولف والكوتشينة بمبالغ كبيرة، واتحقق معاه وكتب عنه كتاب فضحه، وهو اعترف إنه بيحب المنافسة في أي حاجة.",
+"سنة 2006 اتطلق من خوانيتا بعد 17 سنة جواز، ودفع لها حوالي 168 مليون دولار، ودي كانت من أغلى حالات الطلاق في تاريخ الرياضة وقتها.",
+"سنة 2009 دخل قاعة مشاهير السلة، وخطبته يومها كانت غريبة، فضل يهاجم كل اللي شككوا فيه طول عمره بدل ما يشكر، والناس لسه بتتكلم عنها لحد النهاردة.",
+"سنة 2010 اشترى فريق شارلوت هورنتس وبقى أول لاعب سابق يملك فريق في الـNBA، بس الفريق فضل ضعيف طول فترة ملكيته ومكسبش حاجة.",
+"سنة 2013 اتجوز إيفيت برييتو، موديل سابقة من أصل كوبي، وخلف منها بنتين توأم فيكتوريا وإيزابيل سنة 2014، فبقى عنده خمس عيال.",
+"سنة 2014 بقى أول لاعب سلة يبقى ملياردير، وفلوسه مكانتش من اللعب، هو خد حوالي 94 مليون دولار بس مرتبات طول مسيرته، الباقي كله من نايكي والإعلانات.",
+"سنة 2016 خد وسام الحرية الرئاسي من أوباما، وهو أعلى وسام مدني في أمريكا، وأوباما قال إنه أكتر من مجرد لاعب سلة.",
+"سنة 2020 نزل مسلسل وثائقي «ذا لاست دانس» على نتفليكس، 10 حلقات عن آخر موسم له مع شيكاغو، ونجح نجاح عالمي وعرّف جيل التيك توك كله على جوردن.",
+"سنة 2020 برضه دخل عالم سباقات ناسكار وبقى شريك في فريق 23XI ريسينج، واختار الرقم 23 طبعًا، والفريق بقى بينافس بجد.",
+"سنة 2023 باع حصته الأكبر في شارلوت هورنتس في صفقة قيمتها حوالي 3 مليار دولار، وفضل شريك صغير، والصفقة دي هي اللي خلته أغنى رياضي في العالم.",
+"ثروته دلوقتي في 2026 بتتقدر بحوالي 4.3 لحد 4.7 مليار دولار حسب فوربس، وجزمة إير جوردن لوحدها بتبيع بمليارات كل سنة وهو بياخد نسبة من كل جزمة.",
+"هو دلوقتي عايش أغلب وقته في فلوريدا، بيلعب جولف وبيصطاد ويدير شغله وبيعمل خير، وبنى عيادات طبية باسمه للناس اللي معندهاش تأمين، ولسه لحد النهاردة أي عيل في العالم لابس جزمة عليها صورته وهو طاير."
+];
+
+const metaMap = [
+  ["1963","حياة"],["1968","بداية"],["1970s","بداية"],["1978","بداية"],["1979","بداية"],
+  ["1981","بداية"],["1982","بداية"],["1984","بداية"],["1984","بطولات"],["1985","بطولات"],
+  ["1984","أعمال"],["1985","أعمال"],["1985","حياة"],["1986","بطولات"],["1988","بطولات"],
+  ["1988","بطولات"],["1989","بطولات"],["1990","بطولات"],["1989","حياة"],["1991","بطولات"],
+  ["1992","بطولات"],["1984","بطولات"],["1993","بطولات"],["1993","حياة"],["1993","حياة"],
+  ["1994","حياة"],["1995","بطولات"],["1995","بطولات"],["1996","بطولات"],["1996","أعمال"],
+  ["1997","بطولات"],["1998","بطولات"],["1999","حياة"],["2001","أعمال"],["2003","بطولات"],
+  ["2003","بطولات"],["ALL","بطولات"],["ALL","بطولات"],["1993","حياة"],["2006","حياة"],
+  ["2009","بطولات"],["2010","أعمال"],["2013","حياة"],["2014","أعمال"],["2016","بطولات"],
+  ["2020","أعمال"],["2020","أعمال"],["2023","أعمال"],["2026","أعمال"],["NOW","حياة"]
+];
+
+const photoStops = {
+  15: { src: "jordan-dunk.jpg", caption: "الطيران اللي بقى علامة… لقطة جامب مان" },
+  30: { src: "jordan-space-jam.jpg", caption: "مايكل جوردان وباجز باني في Space Jam" },
+  45: { src: "jordan-presidential-medal.jpg", caption: "وسام الحرية الرئاسي — 2016" }
+};
+
+const timeline = document.getElementById('timeline');
+const jumpGrid = document.getElementById('jumpGrid');
+
+chapters.forEach((text, index) => {
+  const n = index + 1;
+  const numStr = `${String(n).padStart(2, '0')} / 50`;
+  const [year, cat] = metaMap[index];
+  const hasPhoto = Boolean(photoStops[n]);
+  const card = document.createElement('article');
+  card.id = `station-${n}`;
+  card.dataset.cat = cat;
+  card.dataset.search = `${text} ${year} ${cat}`.toLowerCase();
+  card.className = hasPhoto ? 'h-card has-photo' : 'h-card';
+
+  const mediaHTML = hasPhoto ? `
+    <div class="card-media" onclick="openLightbox('${photoStops[n].src}','${photoStops[n].caption}')">
+      <img src="${photoStops[n].src}" alt="${photoStops[n].caption}" loading="lazy"
+           onerror="this.style.display='none';this.parentElement.querySelector('.media-caption').textContent='ضع الصورة هنا: ${photoStops[n].src}'">
+      <div class="media-caption">${photoStops[n].caption}</div>
+    </div>` : '';
+
+  card.innerHTML = `
+    <div class="card-meta">
+      <span class="card-num">${numStr}</span>
+      <span class="card-year">${year}</span>
+      <span class="card-tag">${cat}</span>
+    </div>
+    <div class="card-body">
+      <p class="card-text">${text}</p>
+      <div class="card-footer">
+        <span>${hasPhoto ? 'محطة مصوّرة • اضغط للتكبير' : 'MICHAEL JORDAN'}</span>
+        <button class="share-btn" onclick="copyStationLink(${n})">نسخ رابط المحطة #${n}</button>
+      </div>
+    </div>
+    ${mediaHTML}
+  `;
+  timeline.appendChild(card);
+
+  const jb = document.createElement('button');
+  jb.className = 'jump-num';
+  jb.textContent = String(n).padStart(2, '0');
+  jb.onclick = () => {
+    document.getElementById('jumpModal').classList.remove('open');
+    jumpToStation(n);
+  };
+  jumpGrid.appendChild(jb);
+});
+
+const cards = Array.from(timeline.querySelectorAll('.h-card'));
+const liveCounter = document.getElementById('liveCounter');
+const progressFill = document.getElementById('progressFill');
+const emptyState = document.getElementById('emptyState');
+
+function jumpToStation(n) {
+  const el = document.getElementById(`station-${n}`);
+  if (el) {
+    el.classList.remove('hidden');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+liveCounter.addEventListener('click', () => {
+  document.getElementById('jumpModal').classList.add('open');
+});
+
+function getVisibleCards() {
+  return cards.filter(c => !c.classList.contains('hidden'));
+}
+
+function getCurrentCardIndex() {
+  const visible = getVisibleCards();
+  if (!visible.length) return 0;
+  const mid = window.scrollY + window.innerHeight * 0.35;
+  let best = 0, bestDist = Infinity;
+  visible.forEach((c, i) => {
+    const top = c.getBoundingClientRect().top + window.scrollY;
+    const dist = Math.abs(top - mid);
+    if (dist < bestDist) { bestDist = dist; best = i; }
+  });
+  return best;
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  const visible = getVisibleCards();
+  if (!visible.length) return;
+  const idx = Math.max(0, getCurrentCardIndex() - 1);
+  visible[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  const visible = getVisibleCards();
+  if (!visible.length) return;
+  const idx = Math.min(visible.length - 1, getCurrentCardIndex() + 1);
+  visible[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+window.addEventListener('scroll', () => {
+  const rect = timeline.getBoundingClientRect();
+  const total = Math.max(1, timeline.offsetHeight - window.innerHeight * 0.5);
+  const passed = Math.min(total, Math.max(0, -rect.top + window.innerHeight * 0.3));
+  progressFill.style.width = `${Math.min(100, Math.max(2, (passed / total) * 100))}%`;
+
+  const visible = getVisibleCards();
+  if (visible.length) {
+    const cur = visible[getCurrentCardIndex()];
+    const num = cur.id.replace('station-', '');
+    liveCounter.textContent = `${String(num).padStart(2, '0')} / 50`;
+  }
+}, { passive: true });
+
+// البحث والفلترة
+let activeFilter = 'all';
+const searchInput = document.getElementById('searchInput');
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(card => {
+    const matchCat = activeFilter === 'all' || card.dataset.cat === activeFilter;
+    const matchSearch = !q || card.dataset.search.includes(q);
+    if (matchCat && matchSearch) {
+      card.classList.remove('hidden');
+      shown++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  emptyState.style.display = shown === 0 ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', applyFilters);
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+// تكبير الصور (Lightbox)
+function openLightbox(src, cap) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxCap').textContent = cap;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeLightbox();
+    document.getElementById('jumpModal').classList.remove('open');
+  }
+});
+
+// نسخ رابط المحطة
+function copyStationLink(n) {
+  const url = `${location.href.split('#')[0]}#station-${n}`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).catch(() => {});
+  }
+  const toast = document.getElementById('toast');
+  toast.textContent = `تم نسخ رابط المحطة #${n}`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// مشغل الموسيقى بزر تشغيل/إيقاف (بدون إظهار اسم الملف)
+const audio = document.getElementById('audio');
+const play = document.getElementById('play');
+const label = document.getElementById('musicLabel');
+const timeEl = document.getElementById('musicTime');
+const volEl = document.getElementById('volume');
+audio.volume = 0.55;
+
+function fmt(sec) {
+  if (!isFinite(sec)) return '00:00';
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+audio.addEventListener('timeupdate', () => {
+  timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+});
+play.addEventListener('click', async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      play.textContent = 'Ⅱ';
+      label.textContent = 'شغالة';
+    } catch (e) {
+      label.textContent = 'تعذر التشغيل';
+    }
+  } else {
+    audio.pause();
+    play.textContent = '▶';
+    label.textContent = 'متوقفة';
+  }
+});
+volEl.addEventListener('input', e => audio.volume = Number(e.target.value));
+
+// أنيميشن كرات السلة في الخلفية
+const canvas = document.getElementById('ballCanvas');
+const ctx = canvas.getContext('2d');
+let width, height;
+const isMobile = window.innerWidth < 768;
+
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const balls = Array.from({ length: isMobile ? 6 : 12 }, () => ({
+  x: Math.random() * width,
+  y: Math.random() * height,
+  r: 18 + Math.random() * 26,
+  vx: (Math.random() - 0.5) * 1.0,
+  vy: (Math.random() - 0.5) * 1.0,
+  rot: Math.random() * Math.PI * 2,
+  vrot: (Math.random() - 0.5) * 0.015
+}));
+
+function drawBasketball(b) {
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  ctx.rotate(b.rot);
+
+  const grad = ctx.createRadialGradient(-b.r * 0.3, -b.r * 0.3, b.r * 0.1, 0, 0, b.r);
+  grad.addColorStop(0, '#ff7b33');
+  grad.addColorStop(0.65, '#d94e14');
+  grad.addColorStop(1, '#5e1a04');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(15, 5, 2, 0.78)';
+  ctx.lineWidth = Math.max(1.2, b.r * 0.06);
+  ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-b.r, 0); ctx.lineTo(b.r, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -b.r); ctx.lineTo(0, b.r); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-b.r * 0.85, 0, b.r * 0.9, -0.75, 0.75); ctx.stroke();
+  ctx.beginPath(); ctx.arc(b.r * 0.85, 0, b.r * 0.9, Math.PI - 0.75, Math.PI + 0.75); ctx.stroke();
+
+  ctx.restore();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+  for (const b of balls) {
+    b.x += b.vx; b.y += b.vy; b.rot += b.vrot;
+    if (b.x - b.r < 0 || b.x + b.r > width) b.vx *= -1;
+    if (b.y - b.r < 0 || b.y + b.r > height) b.vy *= -1;
+    drawBasketball(b);
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+
+// فتح المحطة مباشرة لو الرابط فيه #station-X
+if (location.hash && location.hash.startsWith('#station-')) {
+  setTimeout(() => {
+    const target = document.querySelector(location.hash);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 300);
+}
+</script>
+</body>
+</html>
